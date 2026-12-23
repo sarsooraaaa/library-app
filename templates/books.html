@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<h1>Books</h1>
+<form method="get" action="/books">
+  <input name="q" value="{{ q }}" maxlength="40" placeholder="Search title or author">
+  <button type="submit">Search</button>
+</form>
+<table>
+  <tr><th>Title</th><th>Author</th><th>Available</th><th></th></tr>
+  {% for id, title, author, copies, available in books %}
+  <tr>
+    <td>{{ title }}</td>
+    <td>{{ author }}</td>
+    <td>{{ available }} of {{ copies }}</td>
+    <td>
+      {% if available > 0 %}
+        <form class="inline" method="post" action="/borrow/{{ id }}">
+          <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+          <button type="submit">Borrow</button>
+        </form>
+      {% else %}
+        Not available
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No books found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

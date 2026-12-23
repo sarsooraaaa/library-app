@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My loans{% endblock %}
+{% block content %}
+<h1>My loans</h1>
+<table>
+  <tr><th>Book</th><th>Borrowed</th><th>Returned</th><th></th></tr>
+  {% for id, title, borrowed, returned in loans %}
+  <tr>
+    <td>{{ title }}</td>
+    <td>{{ borrowed }}</td>
+    <td>{{ returned or "-" }}</td>
+    <td>
+      {% if not returned %}
+      <form class="inline" method="post" action="/return/{{ id }}">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+        <button type="submit">Return</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">You have not borrowed anything yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

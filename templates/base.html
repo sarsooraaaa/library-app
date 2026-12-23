@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Library{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 1rem; color: #1b1f23; }
+    nav { display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: .6rem; margin-bottom: 1rem; }
+    nav .spacer { flex: 1; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #eee; }
+    .flash { padding: .5rem .8rem; border-radius: 6px; background: #e8f5e9; margin-bottom: .8rem; }
+    form.inline { display: inline; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Library</strong>
+    {% if session['user_id'] %}
+      <a href="/books">Books</a>
+      <a href="/my-loans">My loans</a>
+      <a href="/profile">Profile</a>
+      {% if session['role'] == 'admin' %}<a href="/admin/records">Admin records</a>{% endif %}
+      <span class="spacer"></span>
+      <span>{{ session['username'] }}</span>
+      <form class="inline" method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+        <button type="submit">Log out</button>
+      </form>
+    {% endif %}
+  </nav>
+  {% for message in get_flashed_messages() %}
+    <div class="flash">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</body>
+</html>

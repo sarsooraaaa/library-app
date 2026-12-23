@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin records{% endblock %}
+{% block content %}
+<h1>All loan records</h1>
+<form method="get" action="/admin/records">
+  <input name="user" value="{{ who }}" maxlength="20" placeholder="Filter by username">
+  <button type="submit">Filter</button>
+</form>
+<table>
+  <tr><th>#</th><th>User</th><th>Book</th><th>Borrowed</th><th>Returned</th></tr>
+  {% for id, username, title, borrowed, returned in loans %}
+  <tr>
+    <td>{{ id }}</td>
+    <td>{{ username }}</td>
+    <td>{{ title }}</td>
+    <td>{{ borrowed }}</td>
+    <td>{{ returned or "-" }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No records.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
